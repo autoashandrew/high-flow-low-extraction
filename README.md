@@ -1,4 +1,7 @@
-# The Extraction Gap — Simv1: Simulation Grid, Profile vs Normal
+# More Flow, Less Oxygen
+
+Repo: `high-flow-low-extraction` (proposed rename, not yet applied on GitHub)
+Site title: More Flow, Less Oxygen — a high-flow, low-extraction Long COVID phenotype, simulated.
 
 Interactive static page: a Long COVID phenotype with preserved peak VO2,
 supranormal cardiac output, and impaired systemic oxygen extraction (0.55 vs
