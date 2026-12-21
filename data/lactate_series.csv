@@ -1,0 +1,4 @@
+timepoint,lactate_mmol_l,note
+baseline,0.9,pre-exercise
+peri_peak,9.6,sample resulted shortly after peak exercise
+post_60min,2.3,approximately 60 minutes post-exercise

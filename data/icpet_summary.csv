@@ -1,0 +1,20 @@
+measure,value,unit,pct_predicted,condition,note
+peak_vo2,3150,mL/min,114,peak,% predicted in pct_predicted column
+anaerobic_threshold_vo2,2080,mL/min,66,AT,66% of peak VO2
+peak_cardiac_output,29.38,L/min,150,peak,% predicted in pct_predicted column
+peak_extraction_ratio,0.55,ratio,,peak,healthy reference ~0.85
+rest_extraction_ratio_supine,0.17,ratio,,rest_supine,range 0.16-0.18; normal ~0.25-0.30
+peak_heart_rate,183,bpm,95,peak,% predicted in pct_predicted column
+peak_work_rate,185,W,,peak,20 W/min ramp; duration 10:39; ended for dyspnea
+peak_rap,5,mmHg,,peak_upright,supine rest RAP mean 9
+peak_pcwp,4,mmHg,,peak_upright,supine rest PCWP mean 15
+peak_svr,318,dyn_s_cm5,,peak,
+peak_svo2,44,pct,,peak,
+peak_pvo2_measured,32,mmHg,,peak,"measured, not estimated"
+haemoglobin,16.4,g/dL,,pre_test,blood-gas analyser read 14.4-15.4 during exercise; 16.4 used for content calculations
+dlco,31.01,mL/min/mmHg,102.3,rest,see pft_summary.csv
+peak_lactate,9.6,mmol/L,,peri_peak,see lactate_series.csv
+ve_vco2,29,ratio,,exercise,
+breathing_reserve,56,pct,,peak,
+medication_state,unmedicated,,,test,no medication on test day
+shunt_bubble_study,negative,,,rest_and_peak,no right-to-left shunt seen on exercise bubble study; suboptimal visualisation noted
