@@ -204,6 +204,21 @@ canvas#flow{width:100%;height:340px;display:block;background:var(--slate-2)}
 @keyframes pdot{0%,100%{opacity:1}50%{opacity:.35}}
 /* chart figure */
 .chart{width:100%;height:auto;display:block}
+/* Mobile chart treatment (<=480px only) — desktop rendering untouched.
+   SVG text at 20 units in a 640-wide viewBox scaled to ~356px on a phone
+   renders at ~11px effective. Mobile-only stage labels and the HTML
+   callout are hidden at every other width. */
+.lbl-mob{display:none}
+.fig-callout-mob{display:none;margin:0 16px 12px;padding:10px 12px;background:var(--white);border:1px solid var(--line);border-radius:8px;font-family:var(--mono);font-size:13px;line-height:1.55;color:var(--slate-12)}
+.fig-callout-mob .hl{color:var(--amber-11);font-weight:700}
+@media(max-width:480px){
+  #fig2 .axlabels text,#fig2 .vallabels text,#fig3 .axlabels text,#fig3 .vallabels text{font-size:20px}
+  #fig3 .stage-labels text{font-size:20px}
+  #fig3 .stage-labels .drop,#fig3 .stage-labels .lbl-desk{display:none}
+  #fig3 .stage-labels .lbl-mob{display:inline}
+  #fig3 .svg-callout{display:none}
+  #fig3 .fig-callout-mob{display:block}
+}
 .drawpath{stroke-dasharray:1;stroke-dashoffset:1}
 .play .drawpath{animation:draw 2.2s ease forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
@@ -261,7 +276,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;color:v
           <g style="stroke:var(--slate-6)" stroke-width="1">
             <line x1="56" y1="270" x2="616" y2="270"/><line x1="56" y1="207.5" x2="616" y2="207.5"/><line x1="56" y1="145" x2="616" y2="145"/><line x1="56" y1="82.5" x2="616" y2="82.5"/><line x1="56" y1="20" x2="616" y2="20"/>
           </g>
-          <g font-family="monospace" font-size="10" style="fill:var(--slate-11)">
+          <g class="axlabels" font-family="monospace" font-size="10" style="fill:var(--slate-11)">
             <text x="48" y="274" text-anchor="end">0</text><text x="48" y="211" text-anchor="end">.25</text><text x="48" y="149" text-anchor="end">.50</text><text x="48" y="86" text-anchor="end">.75</text><text x="48" y="24" text-anchor="end">1.0</text>
             <text x="56" y="292" text-anchor="middle">REST</text><text x="196" y="292" text-anchor="middle">LIGHT</text><text x="336" y="292" text-anchor="middle">MODERATE</text><text x="476" y="292" text-anchor="middle">THRESHOLD</text><text x="616" y="292" text-anchor="middle">PEAK</text>
             <text x="56" y="312">FRACTION OF DELIVERED O₂ EXTRACTED</text>
@@ -272,7 +287,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;color:v
           <circle r="4" style="fill:var(--amber-8)"><animateMotion dur="7s" repeatCount="indefinite" path="M56,227.5 L196,190 L336,165 L476,145 L616,132.5"/></circle>
           <circle class="pulse-dot" cx="56" cy="227.5" r="4.5" style="fill:var(--amber-8)"/><circle class="pulse-dot" cx="616" cy="132.5" r="4.5" style="fill:var(--amber-8)"/>
           <circle class="pulse-dot" cx="56" cy="200" r="4.5" style="fill:var(--teal-9)"/><circle class="pulse-dot" cx="616" cy="57.5" r="4.5" style="fill:var(--teal-9)"/>
-          <g font-family="monospace" font-size="12" font-weight="700">
+          <g class="vallabels" font-family="monospace" font-size="12" font-weight="700">
             <text x="600" y="48" text-anchor="end" style="fill:var(--teal-11)">0.85</text>
             <text x="600" y="123" text-anchor="end" style="fill:var(--amber-11)">0.55</text>
             <text x="66" y="192" style="fill:var(--teal-11)">0.28</text>
@@ -311,7 +326,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;color:v
           <g style="stroke:var(--slate-6)" stroke-width="1">
             <line x1="56" y1="270" x2="616" y2="270"/><line x1="56" y1="210" x2="616" y2="210"/><line x1="56" y1="150" x2="616" y2="150"/><line x1="56" y1="90" x2="616" y2="90"/><line x1="56" y1="30" x2="616" y2="30"/>
           </g>
-          <g font-family="monospace" font-size="10" style="fill:var(--slate-11)">
+          <g class="axlabels" font-family="monospace" font-size="10" style="fill:var(--slate-11)">
             <text x="48" y="274" text-anchor="end">0</text><text x="48" y="214" text-anchor="end">5</text><text x="48" y="154" text-anchor="end">10</text><text x="48" y="94" text-anchor="end">15</text><text x="48" y="34" text-anchor="end">20</text>
             <text x="56" y="16">mmHg</text>
           </g>
@@ -324,7 +339,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;color:v
           <g style="fill:var(--teal-9);stroke:var(--white)" stroke-width="1.5">
             <circle cx="56" cy="199" r="4.5"/><circle cx="220" cy="161" r="4.5"/><circle cx="569" cy="91" r="4.5"/>
           </g>
-          <g font-family="monospace" font-size="11" font-weight="700" style="fill:var(--teal-11)">
+          <g class="vallabels" font-family="monospace" font-size="11" font-weight="700" style="fill:var(--teal-11)">
             <text x="68" y="195">5.9</text><text x="232" y="157">9.1</text><text x="557" y="82" text-anchor="end">14.9</text>
           </g>
           <path d="M56,258 L103,246 L149,234 L196,234 L243,246 L289,234 L336,246 L383,234 L429,234 L476,222 L523,210 L569,210 L616,234" fill="none" style="stroke:var(--slate-9)" stroke-width="2.5"/>
@@ -336,30 +351,33 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;color:v
             <circle cx="56" cy="246" r="3.5"/><circle cx="103" cy="210" r="3.5"/><circle cx="149" cy="198" r="3.5"/><circle cx="196" cy="210" r="3.5"/><circle cx="243" cy="198" r="3.5"/><circle cx="289" cy="198" r="3.5"/><circle cx="336" cy="210" r="3.5"/><circle cx="383" cy="198" r="3.5"/><circle cx="429" cy="198" r="3.5"/><circle cx="476" cy="162" r="3.5"/><circle cx="523" cy="174" r="3.5"/><circle cx="569" cy="222" r="3.5"/><circle cx="616" cy="222" r="3.5"/>
           </g>
           <circle cx="569" cy="222" r="7.5" fill="none" style="stroke:var(--amber-11)" stroke-width="1.5"/>
-          <g font-family="monospace" font-size="12" font-weight="700">
+          <g class="vallabels" font-family="monospace" font-size="12" font-weight="700">
             <text x="569" y="208" text-anchor="middle" style="fill:var(--amber-11)">4</text>
           </g>
-          <g>
+          <g class="svg-callout">
             <rect x="66" y="40" width="356" height="46" rx="6" style="fill:var(--white);stroke:var(--slate-6)"/>
             <text x="78" y="59" font-family="monospace" font-size="11" font-weight="700" style="fill:var(--slate-12)">Cardiac output rose 5.5× (5.3 → 29.4 L/min) —</text>
             <text x="78" y="76" font-family="monospace" font-size="11" font-weight="700" style="fill:var(--amber-11)">wedge pressure at peak: 4 mmHg.</text>
           </g>
-          <g font-family="monospace" font-size="9.5" style="fill:var(--slate-11)">
+          <g class="stage-labels" font-family="monospace" font-size="9.5" style="fill:var(--slate-11)">
             <text x="56" y="288" text-anchor="end" transform="rotate(-38 56 288)">REST</text>
-            <text x="103" y="288" text-anchor="end" transform="rotate(-38 103 288)">FREEWHEEL</text>
-            <text x="149" y="288" text-anchor="end" transform="rotate(-38 149 288)">20W</text>
-            <text x="196" y="288" text-anchor="end" transform="rotate(-38 196 288)">40W</text>
+            <text class="drop" x="103" y="288" text-anchor="end" transform="rotate(-38 103 288)">FREEWHEEL</text>
+            <text class="drop" x="149" y="288" text-anchor="end" transform="rotate(-38 149 288)">20W</text>
+            <text class="drop" x="196" y="288" text-anchor="end" transform="rotate(-38 196 288)">40W</text>
             <text x="243" y="288" text-anchor="end" transform="rotate(-38 243 288)">60W</text>
-            <text x="289" y="288" text-anchor="end" transform="rotate(-38 289 288)">80W</text>
-            <text x="336" y="288" text-anchor="end" transform="rotate(-38 336 288)">100W</text>
+            <text class="drop" x="289" y="288" text-anchor="end" transform="rotate(-38 289 288)">80W</text>
+            <text class="drop" x="336" y="288" text-anchor="end" transform="rotate(-38 336 288)">100W</text>
             <text x="383" y="288" text-anchor="end" transform="rotate(-38 383 288)">120W</text>
-            <text x="429" y="288" text-anchor="end" transform="rotate(-38 429 288)">140W</text>
-            <text x="476" y="288" text-anchor="end" transform="rotate(-38 476 288)">160W</text>
+            <text class="drop" x="429" y="288" text-anchor="end" transform="rotate(-38 429 288)">140W</text>
+            <text class="drop" x="476" y="288" text-anchor="end" transform="rotate(-38 476 288)">160W</text>
             <text x="523" y="288" text-anchor="end" transform="rotate(-38 523 288)">180W</text>
-            <text x="569" y="288" text-anchor="end" transform="rotate(-38 569 288)">PEAK (185W)</text>
-            <text x="616" y="288" text-anchor="end" transform="rotate(-38 616 288)">RECOVERY</text>
+            <text class="lbl-desk" x="569" y="288" text-anchor="end" transform="rotate(-38 569 288)">PEAK (185W)</text>
+            <text class="lbl-desk" x="616" y="288" text-anchor="end" transform="rotate(-38 616 288)">RECOVERY</text>
+            <text class="lbl-mob" x="569" y="288" text-anchor="end" transform="rotate(-38 569 288)">PEAK</text>
+            <text class="lbl-mob" x="616" y="278" text-anchor="end" transform="rotate(-38 616 278)">RECOVERY</text>
           </g>
         </svg>
+        <div class="fig-callout-mob"><strong>Cardiac output rose 5.5× (5.3 → 29.4 L/min) —</strong> <span class="hl">wedge pressure at peak: 4 mmHg.</span></div>
         <div class="legend"><span><i class="sw" style="background:var(--amber-8)"></i><span style="color:var(--amber-11);font-weight:700">Wedge pressure (PCWP)</span></span><span><i class="sw" style="background:var(--slate-9)"></i>Right atrial pressure (RAP)</span><span><i class="sw" style="background:var(--teal-9)"></i><span style="color:var(--teal-11);font-weight:700">Healthy average — wedge pressure (Kovacs 2009)</span></span></div>
         <div style="padding:0 16px 14px" class="note">Healthy reference: Kovacs et al., European Respiratory Journal 2009 — systematic review of right-heart catheter studies in 193 healthy volunteers, upright exercise. Anchors are rest / light / maximal exercise means ± SD, not a single person's staged data.</div>
       </section>
