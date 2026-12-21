@@ -311,7 +311,7 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;color:v
         </div>
         <div class="viz-labels"><div class="viz-label healthy">Healthy — even flow</div><div class="viz-label patient">Patient 1 — uneven flow</div></div>
         <canvas id="flow" aria-label="Animated particle flow through capillary channels. Left side flows evenly; right side shows fast shunting channels and starved slow channels."></canvas>
-        <div class="legend"><span><i class="sw" style="background:var(--teal-9)"></i>Healthy — even transit</span><span><i class="sw" style="background:var(--amber-9)"></i>Patient — maldistributed</span><span><i class="sw" style="background:var(--amber-8)"></i>Fast / wasted channel</span><span><i class="sw" style="background:var(--slate-8)"></i>Slow / starved channel</span></div>
+        <div class="legend"><span><i class="sw" style="background:var(--teal-9)"></i>Healthy — even transit</span><span><i class="sw" style="background:var(--amber-8)"></i>Patient — maldistributed</span><span><i class="sw" style="background:var(--red-11)"></i>Fast / wasted channel</span><span><i class="sw" style="background:var(--slate-9)"></i>Slow / starved channel</span></div>
         <div class="viz-foot two">
           <div class="readout"><label>Healthy</label><div class="big plain">Extraction ~0.85</div><div class="note">Flow unevenness: normal</div></div>
           <div class="readout"><label>Patient 1</label><div class="big plain">Extraction 0.55</div><div class="note">Flow unevenness σ/MTT ≈ 1.07–1.10 vs healthy 0.18–0.43 — about 3× the healthy midpoint</div></div>
@@ -623,7 +623,7 @@ function draw(){
   var mid = W/2;
   var dispNorm = 1; /* patient side fixed at peak σ/MTT ≈ 1.09 */
   var rootStyle=getComputedStyle(document.documentElement);
-  var C_BG=rootStyle.getPropertyValue("--slate-2").trim(), C_DIV=rootStyle.getPropertyValue("--slate-7").trim(), C_LANE=rootStyle.getPropertyValue("--slate-8").trim(), C_TEAL=rootStyle.getPropertyValue("--teal-9").trim(), C_AMB=rootStyle.getPropertyValue("--amber-9").trim(), C_AMB8=rootStyle.getPropertyValue("--amber-8").trim(), C_SLOW=rootStyle.getPropertyValue("--slate-8").trim();
+  var C_BG=rootStyle.getPropertyValue("--slate-2").trim(), C_DIV=rootStyle.getPropertyValue("--slate-7").trim(), C_LANE=rootStyle.getPropertyValue("--slate-8").trim(), C_TEAL=rootStyle.getPropertyValue("--teal-9").trim(), C_AMB=rootStyle.getPropertyValue("--amber-8").trim(), C_FAST=rootStyle.getPropertyValue("--red-11").trim(), C_SLOW=rootStyle.getPropertyValue("--slate-9").trim();
   ctx.fillStyle=C_BG; ctx.fillRect(0,0,W,H);
   ctx.strokeStyle=C_DIV;ctx.setLineDash([4,5]);ctx.beginPath();ctx.moveTo(mid,0);ctx.lineTo(mid,H);ctx.stroke();ctx.setLineDash([]);
   var t=ph;
@@ -644,7 +644,7 @@ function draw(){
     var r=(1.4+2.6*L.depth)*(side==="pat"&&sp>1.1?1.25:1);
     var col;
     if(side==="norm") col=C_TEAL;
-    else col= sp>1.1 ? C_AMB8 : (sp<0.3 ? C_SLOW : C_AMB);
+    else col= sp>1.1 ? C_FAST : (sp<0.3 ? C_SLOW : C_AMB);
     ctx.globalAlpha=0.35+0.6*L.depth; ctx.fillStyle=col;
     ctx.beginPath(); ctx.arc(px,py,r,0,6.29); ctx.fill();
     ctx.globalAlpha=0.18; ctx.beginPath(); ctx.arc(px-sp*9,py,r*0.7,0,6.29); ctx.fill(); ctx.globalAlpha=1;
