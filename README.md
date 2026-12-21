@@ -1,46 +1,55 @@
 # More Flow, Less Oxygen
 
-Repo: `high-flow-low-extraction` (proposed rename, not yet applied on GitHub)
-Site title: More Flow, Less Oxygen — a high-flow, low-extraction Long COVID phenotype, simulated.
+**A high-flow, low-extraction Long COVID phenotype, simulated.**
 
-Interactive static page: a Long COVID phenotype with preserved peak VO2,
-supranormal cardiac output, and impaired systemic oxygen extraction (0.55 vs
-~0.85 healthy), modelled across 10 simulation families.
+🌐 **Live site:** https://autoashandrew.github.io/high-flow-low-extraction/
 
-This is a patient-led explainer. It is not medical advice, and nothing here
-is a prescription.
+One patient's invasive exercise test (iCPET), modelled ten different
+ways. The heart and lungs are strong — peak VO₂ is 114% of predicted and
+cardiac output 150% of predicted — but the tissues extract only about
+half the oxygen they should (extraction 0.55 vs ~0.85 healthy), because
+blood flow through the capillaries is severely uneven. The heart
+compensates by pumping far more blood than normal.
 
-## Publishing on GitHub Pages
+This is a patient-led explainer and an open dataset. It is **not medical
+advice**, and nothing here is a prescription or a treatment
+recommendation. It is a single case (n=1) — a case study, not a study.
 
-1. Create a new **public** repository on GitHub (e.g. `the-extraction-gap`).
-2. Push this folder to it (see below).
-3. In the repo: Settings → Pages → Build and deployment → Source:
-   "Deploy from a branch" → Branch: `main` / `(root)` → Save.
-4. The site will be live at `https://<username>.github.io/the-extraction-gap/`
-   within a few minutes.
+## What's here
 
-```bash
-git init
-git add .
-git commit -m "The Extraction Gap (Simv1) — initial GitHub Pages site"
-git branch -M main
-git remote add origin https://github.com/<username>/the-extraction-gap.git
-git push -u origin main
-```
+| Path | What it is |
+|---|---|
+| `index.html` | The website itself — the story, the numbers, and all 10 simulation families, readable top to bottom |
+| `data/` | The raw data, organised by patient — start with `data/README.md` |
+| `data/patients/patient-1/` | Patient 1's dataset: staged iCPET, blood-gas series, summary, lactate, pulmonary function (CC0) |
+| `data/data_dictionary.md` | Every data column and unit, defined |
 
-The `.nojekyll` file in this folder tells GitHub Pages to serve the
-page exactly as written, with no Jekyll processing.
+Simulations reference folder: planned — each simulation family will get
+a folder with its full write-up and code, linked from the site.
 
-## Files
+## The headline numbers
 
-- `index.html` — the complete site (single self-contained file, ~54 KB,
-  exported from the current Dec 10, 2026 Simv1 build)
-- `.nojekyll` — disables Jekyll processing on GitHub Pages
+- Peak VO₂ **3,150 mL/min — 114% predicted** (preserved, not reduced)
+- Peak cardiac output **29.38 L/min — 150% predicted**
+- Peak oxygen extraction **0.55** (healthy ~0.85); resting extraction
+  supine **0.16–0.18** (normal ~0.25–0.30)
+- Flow unevenness (capillary transit-time dispersion, σ/MTT)
+  **≈1.07–1.10** vs healthy 0.18–0.43
+- Filling pressures *fall* on standing/exercise: RAP 9 → 5, PCWP 15 → 4
+- DLCO **102.3% predicted** — the lungs' diffusing surface is normal
+- No right-to-left shunt on exercise bubble study
 
-## Privacy check before posting publicly
+## Using the data
 
-- No name, surname, city, hospital, or clinician name appears in the page.
-- It does say "patient" throughout, gives the full iCPET/model profile,
-  mentions Mestinon once, and is dated "Snapshot 10 Dec 2026".
-- A rare phenotype is identifiable in combination — publishing is
-  effectively permanent, even if the repo is later deleted.
+Data is **CC0** — use it for anything, no permission needed. If you
+refit, reuse, or find an error, an issue on this repo is welcome.
+Patient data is shared without names, exact dates, exact ages,
+anthropometrics, institutions, or clinician names; see
+`data/patients/patient-1/README.md` for what is included, what is
+withheld, and the caveats (including why single-stage values are noisy).
+
+## Licence
+
+- Data: CC0 1.0
+- Site text and code in this repo: free to reuse with attribution
+  (CC BY 4.0) unless a file says otherwise
