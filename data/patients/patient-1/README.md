@@ -1,6 +1,6 @@
 # Patient 1 — data
 
-Dataset for Patient 1, the patient the *More Flow, Less Oxygen* site is about. Index of all patients: `../../README.md`. Shared column definitions: `../../data_dictionary.md`.
+Dataset for Patient 1, the patient the *High Flow, Low Extraction* site is about. Index of all patients: `../../README.md`. Shared column definitions: `../../data_dictionary.md`.
 
 Raw, reusable data behind the simulation grid, for anyone who wants to
 check, refit, or build on it. Single patient (n=1), Long COVID, invasive

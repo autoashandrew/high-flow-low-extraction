@@ -1,4 +1,4 @@
-# More Flow, Less Oxygen
+# High Flow, Low Extraction
 
 **A high-flow, low-extraction Long COVID phenotype, simulated.**
 
