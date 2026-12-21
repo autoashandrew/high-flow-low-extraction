@@ -210,20 +210,6 @@ canvas#flow{width:100%;height:340px;display:block;background:var(--slate-2)}
 .diss{width:100%;max-width:320px;height:auto;display:block;margin:10px 0 4px;background:var(--slate-2);border:1px solid var(--slate-6);border-radius:10px;padding:10px 8px 4px}
 .card .drawpath{stroke-dasharray:1;stroke-dashoffset:1}
 .card.open .drawpath{animation:draw 1.6s ease forwards}
-/* posture figure */
-.posture{display:flex;gap:22px;align-items:center;padding:18px 16px;flex-wrap:wrap}
-.tank{position:relative;width:92px;height:188px;border:1.5px solid var(--line2);border-radius:46px;overflow:hidden;background:var(--slate-3);flex:none}
-.tank .fluid{position:absolute;left:0;right:0;bottom:0;height:76%;background:var(--teal-9);transition:height 1.2s cubic-bezier(.2,.8,.2,1)}
-.tank .mark{position:absolute;left:0;right:0;top:24%;border-top:1px dashed var(--slate-9)}
-.tank .mark span{position:absolute;right:4px;top:-14px;font-family:var(--mono);font-size:8.5px;color:var(--mut);letter-spacing:.05em}
-.posture.up .tank .fluid{height:43%;background:var(--amber-8)}
-.pools{display:flex;gap:8px;margin-top:10px}
-.pool{width:34px;height:58px;border:1px solid var(--line2);border-radius:17px;position:relative;overflow:hidden;background:var(--slate-3)}
-.pool i{position:absolute;bottom:0;left:0;right:0;height:10%;background:var(--amber-8);transition:height 1.2s cubic-bezier(.2,.8,.2,1)}
-.posture.up .pool i{height:68%}
-.pstats{flex:1;min-width:210px}
-.pstats .big{font-size:24px;font-weight:800;color:var(--slate-12);line-height:1.15}
-.pstats p{color:var(--mut);font-size:14.5px;margin:6px 0 12px}
 /* compensation ledger */
 .ledger{display:grid;gap:14px;padding:16px}
 .lrow .lt{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;margin-bottom:5px}
@@ -319,27 +305,52 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;color:v
       </section>
       <p class="figcap"><b>What you're looking at —</b> a particle illustration of the transit-time maths, not a scan. Both networks run side by side at the same time: on the left, healthy flow is even; on the right, a few of the patient's channels race (red) while neighbours starve (blue). That unevenness is the whole lesion in one picture.</p>
 
-      <section class="viz" aria-label="Posture and central blood volume">
-        <div class="viz-head"><span><b>FIG.03</b> — POSTURE · CENTRAL VOLUME</span><span>TOGGLE STATE</span></div>
-        <div class="posture" id="postureBox">
-          <div>
-            <div class="tank"><div class="fluid"></div><div class="mark"><span>SUPINE LEVEL</span></div></div>
-            <div class="pools"><div class="pool"><i></i></div><div class="pool"><i></i></div></div>
-            <div class="note" style="margin-top:6px">↑ LEG POOLS</div>
-          </div>
-          <div class="pstats">
-            <div class="big" id="pTitle">Lying flat</div>
-            <p id="pDesc">Central volume full — but only because gravity isn't testing it. The venous reflexes that should defend this level on standing are the failed component.</p>
-            <div class="readout"><label>Displaced on standing</label><div><span class="big" id="pVol">0.0 L</span> <small id="pVolNote">supine baseline</small></div></div>
-            <div class="controls" style="margin:12px 0 0">
-              <button class="chip" id="btnSupine" aria-pressed="true">SUPINE</button>
-              <button class="chip amber" id="btnUpright" aria-pressed="false">UPRIGHT</button>
-            </div>
-          </div>
-        </div>
-        <div style="padding:0 16px 14px" class="note">Healthy shift ≈ 0.3 L, pressures defended. Here ≈ 1.0 L leaves central circulation and pressures fall while flow rises — impossible without a control fault.</div>
+      <section class="viz" id="fig3" aria-label="Filling pressures across exercise stages">
+        <div class="viz-head"><span><b>FIG.03</b> — FILLING PRESSURES ACROSS EXERCISE STAGES</span><span>MEASURED · PCWP &amp; RAP</span></div>
+        <svg class="chart" viewBox="0 0 640 340" role="img" aria-label="Line chart of measured filling pressures at every exercise stage, from rest to recovery. Wedge pressure (PCWP) stays between 2 and 9 mmHg and is 4 mmHg at peak; right atrial pressure (RAP) stays between 1 and 5 mmHg.">
+          <g style="stroke:var(--slate-6)" stroke-width="1">
+            <line x1="56" y1="270" x2="616" y2="270"/><line x1="56" y1="210" x2="616" y2="210"/><line x1="56" y1="150" x2="616" y2="150"/><line x1="56" y1="90" x2="616" y2="90"/><line x1="56" y1="30" x2="616" y2="30"/>
+          </g>
+          <g font-family="monospace" font-size="10" style="fill:var(--slate-11)">
+            <text x="48" y="274" text-anchor="end">0</text><text x="48" y="214" text-anchor="end">3</text><text x="48" y="154" text-anchor="end">6</text><text x="48" y="94" text-anchor="end">9</text><text x="48" y="34" text-anchor="end">12</text>
+            <text x="56" y="16">mmHg</text>
+          </g>
+          <path d="M56,250 L103,230 L149,210 L196,210 L243,230 L289,210 L336,230 L383,210 L429,210 L476,190 L523,170 L569,170 L616,210" fill="none" style="stroke:var(--slate-9)" stroke-width="2.5"/>
+          <path d="M56,230 L103,170 L149,150 L196,170 L243,150 L289,150 L336,170 L383,150 L429,150 L476,90 L523,110 L569,190 L616,190" fill="none" style="stroke:var(--amber-8)" stroke-width="2.5"/>
+          <g style="fill:var(--slate-9)">
+            <circle cx="56" cy="250" r="3.5"/><circle cx="103" cy="230" r="3.5"/><circle cx="149" cy="210" r="3.5"/><circle cx="196" cy="210" r="3.5"/><circle cx="243" cy="230" r="3.5"/><circle cx="289" cy="210" r="3.5"/><circle cx="336" cy="230" r="3.5"/><circle cx="383" cy="210" r="3.5"/><circle cx="429" cy="210" r="3.5"/><circle cx="476" cy="190" r="3.5"/><circle cx="523" cy="170" r="3.5"/><circle cx="569" cy="170" r="3.5"/><circle cx="616" cy="210" r="3.5"/>
+          </g>
+          <g style="fill:var(--amber-8)">
+            <circle cx="56" cy="230" r="3.5"/><circle cx="103" cy="170" r="3.5"/><circle cx="149" cy="150" r="3.5"/><circle cx="196" cy="170" r="3.5"/><circle cx="243" cy="150" r="3.5"/><circle cx="289" cy="150" r="3.5"/><circle cx="336" cy="170" r="3.5"/><circle cx="383" cy="150" r="3.5"/><circle cx="429" cy="150" r="3.5"/><circle cx="476" cy="90" r="3.5"/><circle cx="523" cy="110" r="3.5"/><circle cx="569" cy="190" r="3.5"/><circle cx="616" cy="190" r="3.5"/>
+          </g>
+          <circle cx="569" cy="190" r="7.5" fill="none" style="stroke:var(--amber-11)" stroke-width="1.5"/>
+          <g font-family="monospace" font-size="12" font-weight="700">
+            <text x="569" y="176" text-anchor="middle" style="fill:var(--amber-11)">4</text>
+          </g>
+          <g>
+            <rect x="66" y="40" width="356" height="46" rx="6" style="fill:var(--white);stroke:var(--slate-6)"/>
+            <text x="78" y="59" font-family="monospace" font-size="11" font-weight="700" style="fill:var(--slate-12)">Cardiac output rose 5.5× (5.3 → 29.4 L/min) —</text>
+            <text x="78" y="76" font-family="monospace" font-size="11" font-weight="700" style="fill:var(--amber-11)">wedge pressure at peak: 4 mmHg.</text>
+          </g>
+          <g font-family="monospace" font-size="9.5" style="fill:var(--slate-11)">
+            <text x="56" y="288" text-anchor="end" transform="rotate(-38 56 288)">REST</text>
+            <text x="103" y="288" text-anchor="end" transform="rotate(-38 103 288)">FREEWHEEL</text>
+            <text x="149" y="288" text-anchor="end" transform="rotate(-38 149 288)">20W</text>
+            <text x="196" y="288" text-anchor="end" transform="rotate(-38 196 288)">40W</text>
+            <text x="243" y="288" text-anchor="end" transform="rotate(-38 243 288)">60W</text>
+            <text x="289" y="288" text-anchor="end" transform="rotate(-38 289 288)">80W</text>
+            <text x="336" y="288" text-anchor="end" transform="rotate(-38 336 288)">100W</text>
+            <text x="383" y="288" text-anchor="end" transform="rotate(-38 383 288)">120W</text>
+            <text x="429" y="288" text-anchor="end" transform="rotate(-38 429 288)">140W</text>
+            <text x="476" y="288" text-anchor="end" transform="rotate(-38 476 288)">160W</text>
+            <text x="523" y="288" text-anchor="end" transform="rotate(-38 523 288)">180W</text>
+            <text x="569" y="288" text-anchor="end" transform="rotate(-38 569 288)">PEAK (185W)</text>
+            <text x="616" y="288" text-anchor="end" transform="rotate(-38 616 288)">RECOVERY</text>
+          </g>
+        </svg>
+        <div class="legend"><span><i class="sw" style="background:var(--amber-8)"></i><span style="color:var(--amber-11);font-weight:700">Wedge pressure (PCWP)</span></span><span><i class="sw" style="background:var(--slate-9)"></i>Right atrial pressure (RAP)</span></div>
       </section>
-      <p class="figcap"><b>What you're looking at —</b> standing pulls ~1.0 L of blood down into the legs; healthy reflexes squeeze it back up, and here they don't — the same control failure as the capillary problem, seen standing still.</p>
+      <p class="figcap"><b>What you're looking at —</b> Measured at every stage of the test. Filling pressures barely move while flow rises five-fold — the heart is not being starved of returning blood, and it is not straining against high pressures either.</p>
     </div>
 
     <div class="step">
@@ -667,20 +678,6 @@ requestAnimationFrame(function(){setTimeout(function(){
   });
 },60);});
 $$(".meter i").forEach(function(b){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){b.style.width=b.getAttribute("data-w")+"%";o.disconnect();}})},{threshold:0.4});o.observe(b);});
-
-/* ---------- POSTURE TOGGLE ---------- */
-var pBox=$("#postureBox");
-function setPosture(up){
-  pBox.classList.toggle("up",up);
-  $("#btnSupine").setAttribute("aria-pressed",String(!up));
-  $("#btnUpright").setAttribute("aria-pressed",String(up));
-  $("#pTitle").textContent=up?"Standing up":"Lying flat";
-  $("#pDesc").textContent=up?"Gravity pulls ~1.0 L into the legs and it stays there — the venous squeeze that should return it never fires. Pressures fall while flow rises: the signature of a control fault, not plumbing.":"Central volume full — but only because gravity isn't testing it. The venous reflexes that should defend this level on standing are the failed component.";
-  $("#pVol").textContent=up?"~1.0 L":"0.0 L";
-  $("#pVolNote").textContent=up?"displaced to legs · healthy ≈ 0.3 L":"supine baseline";
-}
-$("#btnSupine").addEventListener("click",function(){setPosture(false)});
-$("#btnUpright").addEventListener("click",function(){setPosture(true)});
 
 /* ---------- LAZY FIGURE ANIMATIONS ---------- */
 var io2=new IntersectionObserver(function(es){es.forEach(function(e){
