@@ -186,10 +186,12 @@ canvas#flow{width:100%;height:340px;display:block;background:var(--soft)}
 .grid{display:grid;grid-template-columns:1fr;gap:14px}
 @media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
 .card{border:none;background:var(--card);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
-.card button.head{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:20px 20px 58px;min-height:44px;position:relative;background:transparent;transition:background .2s}
+.card button.head{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:20px;min-height:44px;background:transparent;transition:background .2s}
 .card button.head:hover{background:var(--soft2)}
-.card button.head::after{content:"＋  TAP TO EXPAND  —  VIEW DETAILS  ↓";position:absolute;left:20px;right:20px;bottom:14px;display:flex;align-items:center;justify-content:center;min-height:36px;padding:7px 12px;border-radius:999px;border:none;background:var(--teal);color:#fff;font-family:var(--sans);font-size:11px;font-weight:800;letter-spacing:.08em;text-align:center}
-.card.open button.head::after{content:"−  TAP TO COLLAPSE  ↑";background:var(--soft);color:var(--teal-11)}
+.card-toggle{display:flex;align-items:center;justify-content:center;margin-top:16px;min-height:40px;padding:8px 18px;border-radius:999px;background:var(--teal);color:#fff;font-family:var(--sans);font-size:13px;font-weight:800;letter-spacing:.08em;text-align:center}
+.card-toggle::after{content:"＋  TAP TO EXPAND  —  VIEW DETAILS  ↓"}
+.card.open .card-toggle{background:var(--soft);color:var(--teal-11)}
+.card.open .card-toggle::after{content:"−  TAP TO COLLAPSE  ↑"}
 .card button.head:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
 .head-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .head-figs{display:flex;align-items:center;gap:8px;flex:none}
@@ -630,7 +632,7 @@ GROUPS.forEach(function(g,gi){
     if(s.g!==gi) return;
     var c=document.createElement("article"); c.className="card reveal";
     var vz=SIMVIZ[i];
-    c.innerHTML='<button class="head" aria-expanded="false"><span class="head-row"><span class="tag '+s.cls+'">'+s.tag+'</span><span class="head-figs">'+(vz?'<span class="mviz sim-viz" aria-hidden="true">'+miniViz(vz.t,vz.f,.85)+'</span>':"")+'<span class="chev">⌄</span></span></span><h3>'+s.t+'</h3><p class="sum">'+s.sum+'</p>'+(s.disc?'<p class="disc">'+s.disc+'</p>':"")+'<div class="headline-num">'+s.h+' <small>'+s.hs+'</small></div><div class="mini"><i data-w="'+s.w+'" style="background:var(--teal-9)"></i></div></button>'+
+    c.innerHTML='<button class="head" aria-expanded="false"><span class="head-row"><span class="tag '+s.cls+'">'+s.tag+'</span><span class="head-figs">'+(vz?'<span class="mviz sim-viz" aria-hidden="true">'+miniViz(vz.t,vz.f,.85)+'</span>':"")+'<span class="chev">⌄</span></span></span><h3>'+s.t+'</h3><p class="sum">'+s.sum+'</p>'+(s.disc?'<p class="disc">'+s.disc+'</p>':"")+'<div class="headline-num">'+s.h+' <small>'+s.hs+'</small></div><div class="mini"><i data-w="'+s.w+'" style="background:var(--teal-9)"></i></div><span class="card-toggle"></span></button>'+
     '<div class="body"><div class="body-in"><div class="vs"><div class="N"><h4>✓ Healthy normal</h4><ul>'+s.N.map(function(x){return "<li>"+x+"</li>"}).join("")+'</ul></div><div class="P"><h4>◆ This patient</h4><ul>'+s.P.map(function(x){return "<li>"+x+"</li>"}).join("")+'</ul></div></div>'+s.body+'</div></div>';
     gr.appendChild(c);
     var head=c.querySelector(".head"), body=c.querySelector(".body");
